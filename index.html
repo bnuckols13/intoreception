@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Body Signals & Emotional Awareness - ND Affinity Group</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-teal: #5EEAD4;
+            --deep-teal: #14B8A6;
+            --soft-purple: #C084FC;
+            --gentle-lavender: #B19CD9;
+            --warm-rose: #FDA4AF;
+            --calm-blue: #93C5FD;
+            --midnight: #1E293B;
+            --slate: #475569;
+            --warm-gray: #6B6B6B;
+            --pearl: #F8FAFC;
+            --gradient-calm: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-nature: linear-gradient(135deg, #5EEAD4 0%, #93C5FD 100%);
+            --gradient-warm: linear-gradient(135deg, #FDA4AF 0%, #C084FC 100%);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea12 0%, #764ba212 100%);
+            min-height: 100vh;
+            color: var(--midnight);
+            line-height: 1.7;
+        }
+
+        /* Floating background elements */
+        .bg-shape {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.25;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-shape-1 {
+            width: 350px;
+            height: 350px;
+            background: var(--gentle-lavender);
+            top: -120px;
+            right: -100px;
+            animation: float 25s infinite ease-in-out;
+        }
+
+        .bg-shape-2 {
+            width: 400px;
+            height: 400px;
+            background: var(--primary-teal);
+            bottom: -150px;
+            left: -150px;
+            animation: float 20s infinite ease-in-out reverse;
+        }
+
+        .bg-shape-3 {
+            width: 280px;
+            height: 280px;
+            background: var(--warm-rose);
+            top: 45%;
+            right: 5%;
+            animation: float 22s infinite ease-in-out 3s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(25px, -25px) scale(1.08); }
+            66% { transform: translate(-20px, 15px) scale(0.95); }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .session-badge {
+            display: inline-block;
+            background: var(--gradient-warm);
+            color: white;
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            letter-spacing: 0.5px;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            background: var(--gradient-calm);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: var(--slate);
+            font-size: 1.1rem;
+        }
+
+        /* Navigation */
+        .nav-container {
+            display: flex;
+            gap: 0.75rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .nav-btn {
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            background: white;
+            border: 2px solid transparent;
+            color: var(--slate);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-btn.active {
+            background: var(--gradient-nature);
+            color: white;
+        }
+
+        .nav-btn:focus {
+            outline: 3px solid var(--primary-teal);
+            outline-offset: 2px;
+        }
+
+        /* Page sections */
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.07);
+            margin-bottom: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-nature);
+        }
+
+        .card-warm::before {
+            background: var(--gradient-warm);
+        }
+
+        .card-calm::before {
+            background: var(--gradient-calm);
+        }
+
+        .card h2 {
+            color: var(--midnight);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .icon-circle {
+            width: 42px;
+            height: 42px;
+            min-width: 42px;
+            background: var(--gradient-nature);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .icon-warm {
+            background: var(--gradient-warm);
+        }
+
+        .icon-calm {
+            background: var(--gradient-calm);
+        }
+
+        /* Rose Bud Thorn Section */
+        .rbt-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .rbt-card {
+            padding: 1.25rem;
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .rbt-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .rbt-rose {
+            background: linear-gradient(135deg, rgba(253, 164, 175, 0.15) 0%, rgba(253, 164, 175, 0.05) 100%);
+            border: 2px solid rgba(253, 164, 175, 0.3);
+        }
+
+        .rbt-bud {
+            background: linear-gradient(135deg, rgba(94, 234, 212, 0.15) 0%, rgba(94, 234, 212, 0.05) 100%);
+            border: 2px solid rgba(94, 234, 212, 0.3);
+        }
+
+        .rbt-thorn {
+            background: linear-gradient(135deg, rgba(192, 132, 252, 0.15) 0%, rgba(192, 132, 252, 0.05) 100%);
+            border: 2px solid rgba(192, 132, 252, 0.3);
+        }
+
+        .rbt-symbol {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .rbt-title {
+            font-weight: 700;
+            color: var(--midnight);
+            margin-bottom: 0.25rem;
+        }
+
+        .rbt-desc {
+            font-size: 0.9rem;
+            color: var(--slate);
+        }
+
+        /* Topic Question Box */
+        .topic-question {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%);
+            border: 2px solid rgba(102, 126, 234, 0.2);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .topic-question h4 {
+            color: #667eea;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.75rem;
+        }
+
+        .topic-question p {
+            color: var(--midnight);
+            font-size: 1.1rem;
+            font-weight: 500;
+            font-style: italic;
+        }
+
+        /* Expandable Sections */
+        .expandable {
+            background: linear-gradient(135deg, var(--pearl) 0%, white 100%);
+            border: 1px solid rgba(94, 234, 212, 0.2);
+            border-radius: 16px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .expandable:hover {
+            border-color: var(--primary-teal);
+            box-shadow: 0 5px 20px rgba(94, 234, 212, 0.1);
+        }
+
+        .expandable-header {
+            padding: 1.25rem 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+
+        .expandable-header h3 {
+            color: var(--deep-teal);
+            font-size: 1.15rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .expand-toggle {
+            width: 28px;
+            height: 28px;
+            background: var(--gradient-nature);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .expandable.open .expand-toggle {
+            transform: rotate(45deg);
+        }
+
+        .expandable-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .expandable.open .expandable-body {
+            max-height: 2000px;
+        }
+
+        .expandable-content {
+            padding: 0 1.5rem 1.5rem;
+            color: var(--slate);
+        }
+
+        .expandable-content p {
+            margin-bottom: 1rem;
+        }
+
+        .expandable-content ul {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .expandable-content li {
+            margin-bottom: 0.6rem;
+        }
+
+        /* Highlight boxes */
+        .highlight-box {
+            background: rgba(94, 234, 212, 0.08);
+            border-left: 4px solid var(--primary-teal);
+            padding: 1rem 1.25rem;
+            border-radius: 0 12px 12px 0;
+            margin: 1rem 0;
+        }
+
+        .highlight-box.warm {
+            background: rgba(253, 164, 175, 0.08);
+            border-left-color: var(--warm-rose);
+        }
+
+        .highlight-box.purple {
+            background: rgba(192, 132, 252, 0.08);
+            border-left-color: var(--soft-purple);
+        }
+
+        /* Discussion prompts */
+        .discussion-section {
+            background: linear-gradient(135deg, rgba(253, 164, 175, 0.06) 0%, rgba(192, 132, 252, 0.06) 100%);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .discussion-section h4 {
+            color: var(--deep-teal);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .prompt-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .prompt-list li {
+            background: white;
+            padding: 1rem 1.25rem;
+            border-radius: 12px;
+            margin-bottom: 0.75rem;
+            border-left: 3px solid var(--primary-teal);
+            color: var(--slate);
+            transition: all 0.3s ease;
+        }
+
+        .prompt-list li:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        /* Timing badge */
+        .timing-badge {
+            display: inline-block;
+            background: rgba(94, 234, 212, 0.15);
+            color: var(--deep-teal);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: auto;
+        }
+
+        /* Affirmation box */
+        .affirmation-box {
+            background: var(--gradient-warm);
+            color: white;
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .affirmation-box h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .affirmation-box p {
+            font-size: 1.1rem;
+            font-style: italic;
+            line-height: 1.8;
+        }
+
+        /* Pass option reminder */
+        .pass-reminder {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: rgba(94, 234, 212, 0.1);
+            padding: 1rem 1.25rem;
+            border-radius: 12px;
+            margin: 1rem 0;
+            font-size: 0.95rem;
+            color: var(--slate);
+        }
+
+        .pass-reminder span {
+            font-size: 1.3rem;
+        }
+
+        /* ND presentation tags */
+        .nd-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .nd-tag {
+            background: rgba(192, 132, 252, 0.1);
+            color: var(--soft-purple);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Progress indicator */
+        .progress-container {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .progress-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(94, 234, 212, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .progress-dot.active {
+            background: var(--primary-teal);
+            transform: scale(1.2);
+        }
+
+        .progress-dot:hover {
+            background: var(--deep-teal);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 1.9rem; }
+            .container { padding: 1rem; }
+            .card { padding: 1.5rem; }
+            .nav-container { gap: 0.5rem; }
+            .nav-btn { 
+                padding: 0.6rem 1rem; 
+                font-size: 0.85rem;
+            }
+            .rbt-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Focus visible for keyboard users */
+        .expandable-header:focus-visible {
+            outline: 3px solid var(--primary-teal);
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Background -->
+    <div class="bg-shape bg-shape-1" aria-hidden="true"></div>
+    <div class="bg-shape bg-shape-2" aria-hidden="true"></div>
+    <div class="bg-shape bg-shape-3" aria-hidden="true"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="session-badge">ND Affinity Group Session</div>
+            <h1>Body Signals & Emotional Awareness</h1>
+            <p class="subtitle">Understanding Alexithymia & Interoception Across Neurodivergence</p>
+        </header>
+
+        <!-- Progress Dots -->
+        <div class="progress-container" role="tablist" aria-label="Session phases">
+            <div class="progress-dot active" onclick="showPage(0)" role="tab" aria-selected="true" tabindex="0" aria-label="Check-in"></div>
+            <div class="progress-dot" onclick="showPage(1)" role="tab" aria-selected="false" tabindex="-1" aria-label="Learning"></div>
+            <div class="progress-dot" onclick="showPage(2)" role="tab" aria-selected="false" tabindex="-1" aria-label="Discussion"></div>
+            <div class="progress-dot" onclick="showPage(3)" role="tab" aria-selected="false" tabindex="-1" aria-label="Closing"></div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="nav-container" aria-label="Session sections">
+            <button class="nav-btn active" onclick="showPage(0)" aria-current="page">
+                ◎ Check-In
+            </button>
+            <button class="nav-btn" onclick="showPage(1)">
+                ◈ Learning
+            </button>
+            <button class="nav-btn" onclick="showPage(2)">
+                ◭ Discussion
+            </button>
+            <button class="nav-btn" onclick="showPage(3)">
+                ✦ Closing
+            </button>
+        </nav>
+
+        <!-- PAGE 1: CHECK-IN -->
+        <section class="page active" id="page-0" aria-labelledby="checkin-title">
+            <article class="card">
+                <h2 id="checkin-title">
+                    <div class="icon-circle icon-warm" aria-hidden="true">◎</div>
+                    Opening Check-In
+                    <span class="timing-badge">8 min</span>
+                </h2>
+
+                <h3 style="color: var(--deep-teal); margin: 1.5rem 0 1rem;">Rose, Bud, Thorn Check-In</h3>
+                <p style="color: var(--slate); margin-bottom: 1rem;">Share your name and one of each (or pass on any):</p>
+
+                <div class="rbt-container">
+                    <div class="rbt-card rbt-rose">
+                        <div class="rbt-symbol" aria-hidden="true">✿</div>
+                        <div class="rbt-title">Rose</div>
+                        <div class="rbt-desc">Something good from your week</div>
+                    </div>
+                    <div class="rbt-card rbt-bud">
+                        <div class="rbt-symbol" aria-hidden="true">❀</div>
+                        <div class="rbt-title">Bud</div>
+                        <div class="rbt-desc">Something you're looking forward to</div>
+                    </div>
+                    <div class="rbt-card rbt-thorn">
+                        <div class="rbt-symbol" aria-hidden="true">✧</div>
+                        <div class="rbt-title">Thorn</div>
+                        <div class="rbt-desc">A challenge or difficulty</div>
+                    </div>
+                </div>
+
+                <div class="topic-question">
+                    <h4>+ Today's Topic Question</h4>
+                    <p>"When someone asks 'How are you feeling?' — is that an easy or hard question for you to answer? What makes it that way?"</p>
+                </div>
+
+                <div class="pass-reminder">
+                    <span aria-hidden="true">◇</span>
+                    <div><strong>Passes are always welcome.</strong> You can share all three, just one, or simply say "I'm here and passing today."</div>
+                </div>
+            </article>
+
+            <article class="card card-calm">
+                <h2>
+                    <div class="icon-circle icon-calm" aria-hidden="true">≋</div>
+                    Learning Context
+                    <span class="timing-badge">2 min</span>
+                </h2>
+
+                <p style="color: var(--slate); margin-bottom: 1rem;">
+                    Today we're exploring two interconnected experiences that show up across many forms of neurodivergence: <strong>alexithymia</strong> (difficulty identifying and describing emotions) and <strong>interoception</strong> (sensing internal body signals).
+                </p>
+
+                <div class="nd-tags">
+                    <span class="nd-tag">ADHD</span>
+                    <span class="nd-tag">Autism</span>
+                    <span class="nd-tag">Dyslexia</span>
+                    <span class="nd-tag">Dyspraxia</span>
+                    <span class="nd-tag">Trauma Survivors</span>
+                    <span class="nd-tag">All Processing Differences</span>
+                </div>
+
+                <div class="highlight-box">
+                    <strong>Key Reframe:</strong> Difficulty naming emotions isn't a deficit in emotional depth — it's a difference in how our brains translate internal experiences into words. You can feel deeply without having ready language for it.
+                </div>
+            </article>
+        </section>
+
+        <!-- PAGE 2: LEARNING -->
+        <section class="page" id="page-1" aria-labelledby="learning-title">
+            <article class="card">
+                <h2 id="learning-title">
+                    <div class="icon-circle" aria-hidden="true">◈</div>
+                    Understanding Alexithymia & Interoception
+                    <span class="timing-badge">20 min</span>
+                </h2>
+
+                <p style="color: var(--slate); margin-bottom: 1.5rem;">
+                    Click each section to explore. Take what resonates — you don't need to absorb everything.
+                </p>
+
+                <!-- Expandable 1: What is Alexithymia -->
+                <div class="expandable" onclick="toggleExpand(this)">
+                    <div class="expandable-header" role="button" tabindex="0" aria-expanded="false">
+                        <h3><span aria-hidden="true">◎</span> What Is Alexithymia?</h3>
+                        <div class="expand-toggle" aria-hidden="true">+</div>
+                    </div>
+                    <div class="expandable-body">
+                        <div class="expandable-content">
+                            <p><strong>Alexithymia</strong> (Greek: "no words for emotions") is difficulty identifying, describing, and distinguishing between emotions. It's not about lacking emotions — it's about the translation process from feeling to language.</p>
+
+                            <div class="highlight-box">
+                                <strong>This might look like:</strong>
+                                <ul>
+                                    <li>When asked how you feel, your mind goes blank or you say "fine" or "I don't know"</li>
+                                    <li>Emotions registering as physical sensations (headache, stomach ache, fatigue) before you recognize them as feelings</li>
+                                    <li>Difficulty distinguishing between similar emotions (anxiety vs. excitement, sadness vs. tiredness)</li>
+                                    <li>Realizing how you felt about something only hours or days later</li>
+                                    <li>Finding it easier to describe situations than feelings</li>
+                                </ul>
+                            </div>
+
+                            <p><strong>Across Neurodivergence:</strong></p>
+                            <ul>
+                                <li><strong>Autism:</strong> ~50% experience alexithymia; may process emotions through logic rather than felt sense</li>
+                                <li><strong>ADHD:</strong> Moving so fast that emotions don't get "labeled" before the next thing happens; emotions as action impulses</li>
+                                <li><strong>Trauma/PTSD:</strong> Protective numbing, dissociation from emotional awareness</li>
+                                <li><strong>Processing differences:</strong> Any brain that translates experience differently may have unique pathways to emotional language</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Expandable 2: What is Interoception -->
+                <div class="expandable" onclick="toggleExpand(this)">
+                    <div class="expandable-header" role="button" tabindex="0" aria-expanded="false">
+                        <h3><span aria-hidden="true">≋</span> What Is Interoception?</h3>
+                        <div class="expand-toggle" aria-hidden="true">+</div>
+                    </div>
+                    <div class="expandable-body">
+                        <div class="expandable-content">
+                            <p><strong>Interoception</strong> is your "eighth sense" — the ability to perceive internal body signals like hunger, thirst, temperature, pain, heartbeat, and the need to use the bathroom.</p>
+
+                            <div class="highlight-box warm">
+                                <strong>The ND Interoception Spectrum:</strong>
+                                <ul>
+                                    <li><strong>Hypo-interoception:</strong> Missing or delayed signals (not noticing hunger until starving, not feeling the need to pee until urgent)</li>
+                                    <li><strong>Hyper-interoception:</strong> Overwhelming awareness of every signal (can't stop noticing heartbeat, every sensation feels loud)</li>
+                                    <li><strong>Inconsistent interoception:</strong> Signals clear sometimes, muted or confusing other times</li>
+                                </ul>
+                            </div>
+
+                            <p><strong>Across Neurodivergence:</strong></p>
+                            <ul>
+                                <li><strong>ADHD hyperfocus:</strong> Body signals completely muted during flow state — forgetting to eat, drink, use bathroom for hours</li>
+                                <li><strong>Autism:</strong> May experience hypo or hyper interoception, or both for different signals</li>
+                                <li><strong>Dyspraxia:</strong> Body awareness differences affect interoceptive processing</li>
+                                <li><strong>Trauma:</strong> Dissociation from body, protective disconnection from physical sensations</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Expandable 3: The Connection -->
+                <div class="expandable" onclick="toggleExpand(this)">
+                    <div class="expandable-header" role="button" tabindex="0" aria-expanded="false">
+                        <h3><span aria-hidden="true">⬡</span> How They Connect</h3>
+                        <div class="expand-toggle" aria-hidden="true">+</div>
+                    </div>
+                    <div class="expandable-body">
+                        <div class="expandable-content">
+                            <p>Emotions are often first experienced as <strong>body sensations</strong> before they become named feelings. The pathway looks like:</p>
+
+                            <div class="highlight-box purple">
+                                <strong>Body Signal → Sensation → Emotion → Language</strong>
+                                <p style="margin-top: 0.75rem; font-size: 0.95rem;">
+                                    Example: Heart racing → Chest tightness → Anxiety → "I feel anxious"
+                                </p>
+                            </div>
+
+                            <p>When interoception is different, this chain can break at any point:</p>
+                            <ul>
+                                <li><strong>Signal missed:</strong> Heart racing doesn't register consciously</li>
+                                <li><strong>Sensation unclear:</strong> Something is happening but it's fuzzy or undefined</li>
+                                <li><strong>Emotion not distinguished:</strong> Is this anxiety? Excitement? Hunger? All feel similar</li>
+                                <li><strong>Language not available:</strong> Know something is happening but no words come</li>
+                            </ul>
+
+                            <p><strong>This is why "How do you feel?" can be genuinely hard to answer</strong> — not because you don't care or aren't trying, but because the translation process works differently.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Expandable 4: Strengths & Adaptations -->
+                <div class="expandable" onclick="toggleExpand(this)">
+                    <div class="expandable-header" role="button" tabindex="0" aria-expanded="false">
+                        <h3><span aria-hidden="true">✦</span> Strengths & Adaptations</h3>
+                        <div class="expand-toggle" aria-hidden="true">+</div>
+                    </div>
+                    <div class="expandable-body">
+                        <div class="expandable-content">
+                            <p>Different interoception and emotional processing isn't just a challenge — it comes with unique strengths:</p>
+
+                            <div class="highlight-box">
+                                <strong>Potential Strengths:</strong>
+                                <ul>
+                                    <li><strong>Deep focus without distraction:</strong> Muted body signals allow sustained concentration</li>
+                                    <li><strong>Logical emotional processing:</strong> Analyzing situations rather than being swept up</li>
+                                    <li><strong>Delayed reaction time:</strong> Processing before responding can lead to thoughtful responses</li>
+                                    <li><strong>High pain tolerance:</strong> Some tasks are easier when discomfort doesn't register strongly</li>
+                                </ul>
+                            </div>
+
+                            <p><strong>Helpful Adaptations:</strong></p>
+                            <ul>
+                                <li><strong>External cues:</strong> Timers for eating/drinking, scheduled body check-ins</li>
+                                <li><strong>Body-first approaches:</strong> Starting with "What sensations do I notice?" rather than "How do I feel?"</li>
+                                <li><strong>Emotion wheels/charts:</strong> Visual tools for building vocabulary gradually</li>
+                                <li><strong>Delayed processing time:</strong> "Can I get back to you about how I feel?"</li>
+                                <li><strong>Metaphors and images:</strong> Describing emotions through colors, weather, textures</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Expandable 5: What This ISN'T -->
+                <div class="expandable" onclick="toggleExpand(this)">
+                    <div class="expandable-header" role="button" tabindex="0" aria-expanded="false">
+                        <h3><span aria-hidden="true">◇</span> What This ISN'T (Busting Myths)</h3>
+                        <div class="expand-toggle" aria-hidden="true">+</div>
+                    </div>
+                    <div class="expandable-body">
+                        <div class="expandable-content">
+                            <div class="highlight-box warm">
+                                <strong>Alexithymia is NOT:</strong>
+                                <ul>
+                                    <li>Lacking emotions or emotional depth</li>
+                                    <li>Not caring about others' feelings</li>
+                                    <li>Being cold, robotic, or unfeeling</li>
+                                    <li>Choosing not to engage with emotions</li>
+                                    <li>Something that needs to be "fixed"</li>
+                                </ul>
+                            </div>
+
+                            <p>People with alexithymia often feel emotions <strong>very intensely</strong> — they just may not have immediate conscious access to naming those emotions. The feeling is there; the language pathway is different.</p>
+
+                            <p>Similarly, different interoception doesn't mean your body isn't sending signals — it means the signals are processed differently, and that's a neurological variation, not a personal failure.</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- PAGE 3: DISCUSSION -->
+        <section class="page" id="page-2" aria-labelledby="discussion-title">
+            <article class="card card-warm">
+                <h2 id="discussion-title">
+                    <div class="icon-circle icon-warm" aria-hidden="true">◭</div>
+                    Paired Breakout Discussion
+                    <span class="timing-badge">12 min</span>
+                </h2>
+
+                <p style="color: var(--slate); margin-bottom: 1rem;">Choose 1-2 prompts that resonate. You don't need to cover everything.</p>
+
+                <div class="discussion-section">
+                    <h4>Paired Discussion Prompts</h4>
+                    <ul class="prompt-list">
+                        <li><strong>Body signals:</strong> Are there body signals you tend to miss or notice late? (hunger, thirst, temperature, pain, bathroom needs?) What happens when you miss them?</li>
+                        <li><strong>Naming emotions:</strong> When you try to name how you're feeling, what does that process look like for you? Easy? Hard? Delayed?</li>
+                        <li><strong>Confusing emotions:</strong> Are there emotions that feel similar to you and are hard to distinguish? (anxiety vs excitement, sadness vs tiredness, anger vs overwhelm?)</li>
+                        <li><strong>Processing time:</strong> Do you ever realize how you felt about something hours or days later? What's that like?</li>
+                    </ul>
+                </div>
+
+                <div class="pass-reminder">
+                    <span aria-hidden="true">◇</span>
+                    <div>If a prompt doesn't resonate, feel free to talk about something else related to the topic — or just listen and reflect.</div>
+                </div>
+            </article>
+
+            <article class="card">
+                <h2>
+                    <div class="icon-circle" aria-hidden="true">⬡</div>
+                    Large Group Discussion
+                    <span class="timing-badge">15 min</span>
+                </h2>
+
+                <div class="discussion-section">
+                    <h4>Group Discussion Questions</h4>
+                    <ul class="prompt-list">
+                        <li><strong>Recognition:</strong> What resonated from our learning today? What felt familiar?</li>
+                        <li><strong>Strategies:</strong> What helps you tune into body signals or identify emotions? (timers, check-ins, external cues, metaphors?)</li>
+                        <li><strong>Communication:</strong> How do you communicate about emotions when direct naming is hard? What works for you?</li>
+                        <li><strong>Wishes:</strong> What do you wish others understood about how you experience emotions?</li>
+                    </ul>
+                </div>
+
+                <div class="highlight-box">
+                    <strong>Group Agreements:</strong>
+                    <ul>
+                        <li>Listen with curiosity, not judgment</li>
+                        <li>Don't pressure people to share</li>
+                        <li>Validate without trying to "fix"</li>
+                        <li>Passes are always available</li>
+                    </ul>
+                </div>
+            </article>
+        </section>
+
+        <!-- PAGE 4: CLOSING -->
+        <section class="page" id="page-3" aria-labelledby="closing-title">
+            <article class="card">
+                <h2 id="closing-title">
+                    <div class="icon-circle" aria-hidden="true">✦</div>
+                    Key Takeaways
+                    <span class="timing-badge">5 min</span>
+                </h2>
+
+                <p style="color: var(--slate); margin-bottom: 1.5rem;">Quick round: Share one thing you're taking with you from today's session. (Or pass!)</p>
+
+                <div class="highlight-box">
+                    <strong>Possible takeaways might include:</strong>
+                    <ul>
+                        <li>A new understanding or reframe</li>
+                        <li>Something you want to try this week</li>
+                        <li>A question you're still sitting with</li>
+                        <li>Something that felt validating to hear</li>
+                    </ul>
+                </div>
+
+                <div class="discussion-section">
+                    <h4>Optional Practice for This Week</h4>
+                    <ul class="prompt-list">
+                        <li><strong>Body check-ins:</strong> Set 2-3 gentle reminders to pause and notice body sensations without needing to label them</li>
+                        <li><strong>Sensation vocabulary:</strong> Practice describing sensations before naming emotions — "My chest feels tight" before "I feel anxious"</li>
+                        <li><strong>Delayed processing:</strong> Give yourself permission to say "I need time to figure out how I feel about this"</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="card card-warm">
+                <h2>
+                    <div class="icon-circle icon-warm" aria-hidden="true">◎</div>
+                    Closing Check-Out
+                    <span class="timing-badge">5 min</span>
+                </h2>
+
+                <p style="color: var(--slate); margin-bottom: 1rem;">Share one word or short phrase for how you're leaving today. (Or simply say "present" or pass.)</p>
+
+                <div class="affirmation-box">
+                    <h3>Today's Affirmation</h3>
+                    <p>
+                        "My emotions are real and valid, even when I can't name them.<br>
+                        My body sends signals in its own time and its own way.<br>
+                        I don't need immediate words to have deep feelings.<br>
+                        My inner experience belongs to me."
+                    </p>
+                </div>
+
+            </article>
+        </section>
+    </div>
+
+    <script>
+        // Page navigation
+        function showPage(index) {
+            const pages = document.querySelectorAll('.page');
+            const navBtns = document.querySelectorAll('.nav-btn');
+            const progressDots = document.querySelectorAll('.progress-dot');
+
+            pages.forEach((page, i) => {
+                page.classList.toggle('active', i === index);
+            });
+
+            navBtns.forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+                btn.setAttribute('aria-current', i === index ? 'page' : 'false');
+            });
+
+            progressDots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+                dot.setAttribute('aria-selected', i === index);
+                dot.setAttribute('tabindex', i === index ? '0' : '-1');
+            });
+
+            // Scroll to top smoothly
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Expandable sections
+        function toggleExpand(element) {
+            const isOpen = element.classList.contains('open');
+            const header = element.querySelector('.expandable-header');
+            
+            element.classList.toggle('open');
+            header.setAttribute('aria-expanded', !isOpen);
+        }
+
+        // Keyboard navigation for expandables
+        document.querySelectorAll('.expandable-header').forEach(header => {
+            header.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    header.closest('.expandable').click();
+                }
+            });
+        });
+
+        // Keyboard navigation for progress dots
+        document.querySelectorAll('.progress-dot').forEach((dot, index, dots) => {
+            dot.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    const next = (index + 1) % dots.length;
+                    dots[next].focus();
+                    showPage(next);
+                } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    const prev = (index - 1 + dots.length) % dots.length;
+                    dots[prev].focus();
+                    showPage(prev);
+                }
+            });
+        });
+
+        // Prevent click propagation on expandable content
+        document.querySelectorAll('.expandable-content').forEach(content => {
+            content.addEventListener('click', (e) => {
+                e.stopPropagation();
+            });
+        });
+    </script>
+</body>
+</html>
